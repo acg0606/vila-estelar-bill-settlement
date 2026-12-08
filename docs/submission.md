@@ -36,7 +36,7 @@ recorded runs is a clearly labeled simulated gateway, and bill documents are syn
 
 ## Attachments
 
-- `demo/Vila-Estelar-Bill-Settlement-Pitch.pdf` (TODO: build after the video — 6 slides, same scheme as the ZK and Payments pitches)
+- `demo/Vila-Estelar-Bill-Settlement-Pitch.pdf` (built 8 Dec 2026, 6 slides, same scheme as the ZK and Payments pitches; PPTX alongside it)
 
 ## Checklist
 
