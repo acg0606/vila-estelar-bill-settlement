@@ -1,6 +1,6 @@
 # Evidence · Stellar Testnet runs
 
-Every hash below is a real Stellar Testnet transaction. The payment rail behind them was the **SIMULATED mock gateway** (no Stark Bank credentials were available on the build machine), and the bill documents are **synthetic** lines with valid FEBRABAN check digits. The XLM amounts are derived from BRL with a **fixed demo rate of R$ 2.00 per XLM**, not a market price.
+Every hash below is a real Stellar Testnet transaction. The payment rail behind the mock runs was the **SIMULATED mock gateway** (no Stark Bank credentials were available on the build machine), and the bill documents are **synthetic** lines with valid FEBRABAN check digits. The XLM amounts are derived from BRL with a **fixed demo rate of R$ 2.00 per XLM**, not a market price. The Asaas run (§4) used the **real Asaas sandbox** instead of the mock: a real sandbox boleto was issued and a real bill payment was created; the payment never cleared because the Asaas sandbox does no real bank clearing.
 
 | | |
 |---|---|
@@ -21,6 +21,7 @@ Fees are in stroops (1 XLM = 10,000,000 stroops). "Preflight" is the RPC simulat
 | [`estimates.txt`](estimates.txt), [`estimate-first-upload-run.txt`](estimate-first-upload-run.txt), [`upload-first-run.txt`](upload-first-run.txt) | Raw `ctg estimate deploy` and `stellar contract upload` output |
 | [`payment-run.json`](payment-run.json) | Happy path (`npm run demo:payment`) |
 | [`failure-run.json`](failure-run.json) | Failure and partial-state runs (`npm run demo:failure`) |
+| [`asaas-payment-run.json`](asaas-payment-run.json) | Asaas sandbox run (`GATEWAY=asaas npm run demo:payment`, §4) — real rail, payment created, outcome `gateway-pending` |
 | [`receipts/`](receipts) | Gateway receipts whose SHA-256 was committed on-chain by `settle` (SIMULATED receipts, labeled in their body) |
 
 ## 1. Happy path: register → fund → lock → pay → settle (bill 1966916161, electricity, R$ 187.40 → 93.7 XLM)
@@ -65,3 +66,20 @@ Bruno's refund was signed, its hash saved to the agent store and sent, then the 
 | settle bill 1966916763 | settle | SUCCESS | [`36830eb9b3…`](https://stellar.expert/explorer/testnet/tx/36830eb9b3347a4d8fa5a55b1a50cf69486800d0cede25424c023f83d51afc05) | 267875 | 229776 |
 
 The agent locked with an 8-ledger window; the simulated rail stayed in `processing`. Once the ledger passed `lock_expires`, `settle` was refused in preflight with `LockExpired` (error 8), and Bruno, a supporter with no special role, called `expire_lock` to return the bill to `Funded`. The rail then confirmed the original payment (simulated recovery); on attempt 2 the agent reused that same gateway payment (`gatewayPaymentsCreated: 1`) and settled.
+
+## 4. Asaas sandbox run: real rail, payment created, outcome `gateway-pending` (bill 1967359121, electricity, R$ 187.40 → 93.7 XLM)
+
+Run 8 Dec 2026 with `GATEWAY=asaas` (`agent/gateways/asaas.mjs`, key `vila-estelar-bill-settlement`, sandbox only). The script issued a real sandbox boleto (`pay_0_u8dipz6d0py1v2`, bank 461, line `46191110000000000000014674821013116640000018740`), registered it on-chain, funded it, locked it, and created a real Asaas bill payment (`6f453fbe-5101-4583-bdb7-65b5f1e046aa`, R$ 187.40, tag `vila-ccbd2s6y-1967359121`). The payment stayed `PENDING` through 60 polls over 5 minutes, so the agent stopped with outcome `gateway-pending` and the bill stayed `Locked` (status 2) with 93.7 XLM in escrow.
+
+This is the Asaas sandbox behaving as documented, not a failure of the agent: the sandbox does no real bank clearing, and the Asaas docs say the final `FAILED` status after creation is expected there. The run proves the real rail end-to-end up to payment creation (preview via `POST /v3/bill/simulate`, payment via `POST /v3/bill`, lookup via `GET /v3/bill`, sandbox balance funded via `POST /v3/sandbox/payment/{id}/confirm`). The settle ("pagou → libera") path is therefore still demonstrated by the mock runs (§1, §3) with the `[SIMULATED]` label; the Asaas run is the evidence that the same agent code drives a real rail. Full details in [`asaas-payment-run.json`](asaas-payment-run.json).
+
+| Step | Method | Result | Tx | Preflight | Charged |
+|---|---|---|---|---:|---:|
+| register_bill 1967359121 (ctg invoke) | register_bill | SUCCESS | [`806e68002c…`](https://stellar.expert/explorer/testnet/tx/806e68002c2b6983f0b7c64a089d6465006255499d21a98b420b44e48316930e) | 1382428 | 1198398 |
+| contribute 37.4800000 XLM (Ana, partial) | contribute | SUCCESS | [`9ccb90f678…`](https://stellar.expert/explorer/testnet/tx/9ccb90f6785688597a85915be46462c81ded10e54ea4cce8adcedc8a15310d66) | 536507 | 463610 |
+| contribute 56.2200001 XLM (Bruno, one stroop too much) | contribute | REJECTED_IN_SIMULATION | — (not sent) | — | 0 |
+| contribute 56.2200000 XLM (Bruno, remaining) | contribute | SUCCESS | [`fd03336f0a…`](https://stellar.expert/explorer/testnet/tx/fd03336f0a3f575a805cda0d51e4a1ca0ddc5117680386039d03b67ac4d7e755) | 536507 | 463610 |
+| lock_payout bill 1967359121 | lock_payout | SUCCESS | [`01abc0f2fe…`](https://stellar.expert/explorer/testnet/tx/01abc0f2fe8b3aaf47ba7063bf92f7a6f751cba39aa83a67f1ba0f2f12603a5f) | 8743 | 3878 |
+| Asaas bill payment `6f453fbe…` | POST /v3/bill | created, PENDING | — (off-chain) | — | — |
+
+Note: the bill's lock expires at ledger 6142818; after that, `expire_lock` can return it to `Funded`. The Asaas payment itself was still `PENDING` when last checked (8 Dec 2026, ~40 min after an earlier rail-test payment was created).

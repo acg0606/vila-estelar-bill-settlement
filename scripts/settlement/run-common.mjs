@@ -13,14 +13,15 @@ export function newBillId(offset = 0) {
   return (Math.floor(Date.now() / 1000) % 400_000_000) * 10 + offset;
 }
 
-/** Bill document for a sample. With the Stark Bank sandbox, a sandbox boleto is issued first. */
+/** Bill document for a sample. With a real (non-simulated) gateway that can issue sandbox
+ *  boletos, a sandbox boleto is issued first and its line is the document. */
 export async function billDocument(key, gw) {
   const sample = SAMPLE_BILLS.find((s) => s.key === key);
   if (!gw.simulated && gw.issueSandboxBoleto) {
     const due = sample.dueDate >= new Date().toISOString().slice(0, 10) ? sample.dueDate : new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
     const b = await gw.issueSandboxBoleto({ amountCents: sample.brlCents, name: 'Família Vila Estelar (sandbox)', taxId: '012.345.678-90', due, description: sample.label });
     const parsed = parseBoleto(b.line);
-    return { label: sample.label + ' — Stark Bank sandbox boleto ' + b.id, kind: 'bank', brlCents: parsed.amountCents, dueDate: parsed.dueDate, line: parsed.line, source: 'starkbank-sandbox-boleto' };
+    return { label: sample.label + ` — ${gw.name} sandbox boleto ` + b.id, kind: 'bank', brlCents: parsed.amountCents, dueDate: parsed.dueDate, line: parsed.line, source: `${gw.name}-sandbox-boleto` };
   }
   return { label: sample.label, kind: sample.kind, brlCents: sample.brlCents, dueDate: sample.dueDate, line: sample.line, source: 'synthetic-sample (SIMULATED document)' };
 }

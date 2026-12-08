@@ -61,14 +61,19 @@ export function setup() {
 
 /**
  * Gateway selection. GATEWAY=starkbank uses the real Stark Bank sandbox adapter (credentials
- * required). Anything else — including the default when credentials are absent — uses the
- * clearly labelled SIMULATED mock gateway.
+ * required); GATEWAY=asaas uses the real Asaas sandbox adapter (ASAAS_API_KEY required).
+ * Anything else — including the default when credentials are absent — uses the clearly
+ * labelled SIMULATED mock gateway.
  */
 export async function gateway() {
   const wanted = process.env.GATEWAY || (process.env.STARKBANK_PROJECT_ID ? 'starkbank' : 'mock');
   if (wanted === 'starkbank') {
     const { StarkBankGateway } = await import('../../agent/gateways/starkbank.mjs');
     return new StarkBankGateway();
+  }
+  if (wanted === 'asaas') {
+    const { AsaasGateway } = await import('../../agent/gateways/asaas.mjs');
+    return new AsaasGateway();
   }
   return new MockGateway({ file: process.env.MOCK_GATEWAY_FILE || path.join(ROOT, '.local/mock-gateway.json') });
 }

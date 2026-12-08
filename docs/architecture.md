@@ -193,8 +193,9 @@ No bank is contacted. Same interface and lifecycle (`created → processing → 
 | Bill-line validation | **Real** | FEBRABAN rules, tested |
 | Payout agent logic (locking, idempotency, reconciliation) | **Real** | Ran against testnet |
 | Stark Bank adapter | **Real code, not yet executed** | Needs a sandbox project id + private key ([operations.md](settlement/operations.md)) |
-| Payment rail in the recorded runs | **SIMULATED** | Mock gateway; no BRL moved |
-| Payment receipts in the recorded runs | **SIMULATED** | JSON from the mock; their hashes are really on-chain |
+| Asaas adapter | **Real code, executed against the sandbox** | `agent/gateways/asaas.mjs`; run in [evidence/settlement/asaas-payment-run.json](../evidence/settlement/asaas-payment-run.json) |
+| Payment rail in the recorded runs | **SIMULATED** (mock runs) / **real Asaas sandbox** (Asaas run) | Mock gateway; no BRL moved. Asaas run: real sandbox boleto issued, bill payment created, stays PENDING — the Asaas sandbox does no real bank clearing, so the final FAILED status after creation is expected there (see [FRICTION.md](../FRICTION.md) §13) |
+| Payment receipts in the recorded runs | **SIMULATED** | JSON from the mock; their hashes are really on-chain. The Asaas run produced no receipt (payment never reached PAID) |
 | Bill documents | **SIMULATED** (synthetic) | Valid check digits, fictitious issuers |
 | BRL → XLM conversion | **SIMULATED** (fixed demo rate) | R$ 2.00 per XLM, not a market price |
 | Votes choosing which bill to pay | Upstream | lifeline-stellar `main`; this repo registers bills directly |
