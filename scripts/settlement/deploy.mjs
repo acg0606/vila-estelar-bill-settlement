@@ -26,8 +26,10 @@ log(build.text.split('\n').slice(0, 2).join('\n'), '\nWASM sha256', wasmHash);
 log('\n$ stellar contract upload');
 const upload = stellar(['contract', 'upload', '--wasm', wasmPath, '--source', ALIASES.admin, '--network', 'testnet']);
 const uploadHash = parseTxHash(upload.text);
-const uploadTx = uploadHash ? await horizonTx(uploadHash)
-  : { note: 'WASM already present on testnet; no upload transaction was needed.' };
+const uploadTx = uploadHash ? await horizonTx(uploadHash) : {
+  note: 'WASM already present on testnet; this run sent no upload. Earlier upload by the admin:',
+  ...(await findAccountOp(addresses.admin, (op) => /UploadContractWasm/.test(op.function || ''))),
+};
 log(uploadHash ? `upload tx ${uploadHash}` : uploadTx.note);
 
 log('\n$ ctg estimate deploy settlement');

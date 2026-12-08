@@ -1,0 +1,640 @@
+{
+  "createdAt": "2026-12-08T01:02:36.683Z",
+  "network": "testnet",
+  "contractId": "CCBD2S6YFGLHUX623EFYXPZJJXXEZTCVQBIMHVZFCLUSM5BHT3VVJL36",
+  "gateway": {
+    "name": "mock-gateway (SIMULATED)",
+    "simulated": true
+  },
+  "conversion": {
+    "assumption": "fixed demo rate, not a market price",
+    "brlPerXlm": 2
+  },
+  "scenarioA": {
+    "title": "gateway failure → fail_payout(retry=false) → Refunding → refunds (one reconciled from a pending hash)",
+    "bill": {
+      "id": 1966916412,
+      "document": {
+        "label": "Water bill · Conta de água (synthetic, segment 2)",
+        "kind": "collection",
+        "brlCents": 8932,
+        "dueDate": "2026-12-21",
+        "line": "826100000007893202192025612210051936380402177667",
+        "source": "synthetic-sample (SIMULATED document)"
+      },
+      "onChainFinal": {
+        "attempts": 1,
+        "brl_cents": "8932",
+        "doc_hash": "ec6da6106d0de4eb2ef790625a077847c786718652935fccc7ad9d3431303758",
+        "due_date": 20261221,
+        "funded": "0",
+        "gateway_ref": null,
+        "goal": "446600000",
+        "lock_expires": 0,
+        "receipt_hash": null,
+        "status": "Refunding",
+        "statusCode": 4
+      }
+    },
+    "gatewayPayment": {
+      "gateway": "mock-gateway (SIMULATED)",
+      "simulated": true,
+      "kind": "collection",
+      "id": "sim-5c90590a-9dfc-42ef-8f80-a5458fcaa075",
+      "status": "failed",
+      "gatewayStatus": "failed",
+      "amountCents": 8932,
+      "feeCents": 0,
+      "tags": [
+        "vila-ccbd2s6y-1966916412",
+        "vila-ccbd2s6y-1966916412-attempt-1"
+      ],
+      "created": "2026-12-08T01:01:00.032Z"
+    },
+    "outcome": "failed-refund",
+    "balancesStroops": {
+      "before": {
+        "admin": "99741102011",
+        "agent": "106623279416",
+        "ana": "97447510585",
+        "bruno": "95548363742",
+        "contract": "0"
+      },
+      "after": {
+        "admin": "99739959233",
+        "agent": "106623271495",
+        "ana": "97447057886",
+        "bruno": "95547911043",
+        "contract": "0"
+      }
+    },
+    "supporters": {
+      "ana": {
+        "beforeStroops": "97447510585",
+        "afterStroops": "97447057886",
+        "networkFeesStroops": "452699",
+        "principalFullyReturned": true
+      },
+      "bruno": {
+        "beforeStroops": "95548363742",
+        "afterStroops": "95547911043",
+        "networkFeesStroops": "452699",
+        "principalFullyReturned": true
+      }
+    },
+    "transactions": [
+      {
+        "hash": "0a0862d8649e5374a401d85d9ba30856747b8e919d1745a68ae7897e5b829e97",
+        "label": "register_bill 1966916412 (ctg invoke)",
+        "method": "register_bill",
+        "source": "GA2GIIN7KQEICE53P6P22XCEXCVDQPJ44J3BZA2MUGIMF7SCUD4PQYJ4",
+        "status": "SUCCESS",
+        "submitted": true,
+        "ledger": 6133599,
+        "feeChargedStroops": "1142778",
+        "feeBreakdown": {
+          "declared": {
+            "max": "1318465",
+            "resource": "1318365",
+            "inclusion": "100"
+          },
+          "charged": {
+            "total": "1142778",
+            "inclusion": "100",
+            "resource": {
+              "total": "1142678",
+              "nonRefundable": "3690",
+              "refundable": "1138988",
+              "rent": "1138392"
+            }
+          },
+          "refunded": "175687"
+        },
+        "returnValue": null,
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/0a0862d8649e5374a401d85d9ba30856747b8e919d1745a68ae7897e5b829e97",
+        "rpcEstimateStroops": "1318465",
+        "via": "ctg invoke",
+        "docHash": "ec6da6106d0de4eb2ef790625a077847c786718652935fccc7ad9d3431303758",
+        "goalStroops": "446600000"
+      },
+      {
+        "hash": "e2de827d3c626147e2108061bb7604d8f79f3c9caa087c9d3750a51557e3bdbc",
+        "label": "contribute 13.3980000 XLM (Ana)",
+        "method": "contribute",
+        "source": "GDMDG5QSABM35THOTZS66B5HDHJTUQUEDJNGALWTOA57TAOCZIN47VP6",
+        "maxTime": 1796691705,
+        "status": "SUCCESS",
+        "submitted": true,
+        "ledger": 6133600,
+        "feeChargedStroops": "442550",
+        "feeBreakdown": {
+          "declared": {
+            "max": "512288",
+            "resource": "512188",
+            "inclusion": "100"
+          },
+          "charged": {
+            "total": "442550",
+            "inclusion": "100",
+            "resource": {
+              "total": "442450",
+              "nonRefundable": "9553",
+              "refundable": "432897",
+              "rent": "431832"
+            }
+          },
+          "refunded": "69738"
+        },
+        "returnValue": "133980000",
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/e2de827d3c626147e2108061bb7604d8f79f3c9caa087c9d3750a51557e3bdbc",
+        "rpcEstimateStroops": "512288"
+      },
+      {
+        "hash": "6cd0266291209b34201524ba0db3983dae3776079ba7db324929dfb168476a02",
+        "label": "contribute 31.2620000 XLM (Bruno)",
+        "method": "contribute",
+        "source": "GBQT735RUDBCCSBWJ3R3CJPQO67OULYS56WDJ6MMCHBP66AD2UBVFOB6",
+        "maxTime": 1796691710,
+        "status": "SUCCESS",
+        "submitted": true,
+        "ledger": 6133601,
+        "feeChargedStroops": "442550",
+        "feeBreakdown": {
+          "declared": {
+            "max": "512288",
+            "resource": "512188",
+            "inclusion": "100"
+          },
+          "charged": {
+            "total": "442550",
+            "inclusion": "100",
+            "resource": {
+              "total": "442450",
+              "nonRefundable": "9553",
+              "refundable": "432897",
+              "rent": "431832"
+            }
+          },
+          "refunded": "69738"
+        },
+        "returnValue": "446600000",
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/6cd0266291209b34201524ba0db3983dae3776079ba7db324929dfb168476a02",
+        "rpcEstimateStroops": "512288"
+      },
+      {
+        "hash": "20a004e636d80c4695ce4d06b02a2c070b90acc4a446a796cb25171d1f09f93e",
+        "label": "lock_payout bill 1966916412",
+        "method": "lock_payout",
+        "source": "GAF6XVDEU2CDHN4O63N6MLAL63QALE6PEO6PVEMGBV5X3I2OKNZYJFAE",
+        "maxTime": 1796691715,
+        "status": "SUCCESS",
+        "submitted": true,
+        "ledger": 6133602,
+        "feeChargedStroops": "3878",
+        "feeBreakdown": {
+          "declared": {
+            "max": "8743",
+            "resource": "8643",
+            "inclusion": "100"
+          },
+          "charged": {
+            "total": "3878",
+            "inclusion": "100",
+            "resource": {
+              "total": "3778",
+              "nonRefundable": "3367",
+              "refundable": "411",
+              "rent": "0"
+            }
+          },
+          "refunded": "4865"
+        },
+        "returnValue": 6133962,
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/20a004e636d80c4695ce4d06b02a2c070b90acc4a446a796cb25171d1f09f93e",
+        "rpcEstimateStroops": "8743"
+      },
+      {
+        "hash": "f7b95ba33fbfbbae8f2c540940904350e693e609a4bc9918f966d05358bdc6c4",
+        "label": "fail_payout bill 1966916412",
+        "method": "fail_payout",
+        "source": "GAF6XVDEU2CDHN4O63N6MLAL63QALE6PEO6PVEMGBV5X3I2OKNZYJFAE",
+        "maxTime": 1796691722,
+        "status": "SUCCESS",
+        "submitted": true,
+        "ledger": 6133603,
+        "feeChargedStroops": "4043",
+        "feeBreakdown": {
+          "declared": {
+            "max": "8921",
+            "resource": "8821",
+            "inclusion": "100"
+          },
+          "charged": {
+            "total": "4043",
+            "inclusion": "100",
+            "resource": {
+              "total": "3943",
+              "nonRefundable": "3454",
+              "refundable": "489",
+              "rent": "0"
+            }
+          },
+          "refunded": "4878"
+        },
+        "returnValue": 4,
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/f7b95ba33fbfbbae8f2c540940904350e693e609a4bc9918f966d05358bdc6c4",
+        "rpcEstimateStroops": "8921"
+      },
+      {
+        "hash": "6d7e3a6eff2bf64e7f9f40f116c38b631afe7215388ff5acdf4c74207e8f6689",
+        "label": "refund (Ana)",
+        "method": "refund",
+        "source": "GDMDG5QSABM35THOTZS66B5HDHJTUQUEDJNGALWTOA57TAOCZIN47VP6",
+        "maxTime": 1796691725,
+        "status": "SUCCESS",
+        "submitted": true,
+        "ledger": 6133604,
+        "feeChargedStroops": "10149",
+        "feeBreakdown": {
+          "declared": {
+            "max": "15098",
+            "resource": "14998",
+            "inclusion": "100"
+          },
+          "charged": {
+            "total": "10149",
+            "inclusion": "100",
+            "resource": {
+              "total": "10049",
+              "nonRefundable": "9082",
+              "refundable": "967",
+              "rent": "0"
+            }
+          },
+          "refunded": "4949"
+        },
+        "returnValue": "133980000",
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/6d7e3a6eff2bf64e7f9f40f116c38b631afe7215388ff5acdf4c74207e8f6689",
+        "rpcEstimateStroops": "15098"
+      },
+      {
+        "label": "refund again (Ana) — nothing left",
+        "method": "refund",
+        "status": "REJECTED_IN_SIMULATION",
+        "submitted": false,
+        "feeChargedStroops": "0",
+        "contractError": {
+          "code": 10,
+          "name": "NothingToRefund"
+        },
+        "source": "GDMDG5QSABM35THOTZS66B5HDHJTUQUEDJNGALWTOA57TAOCZIN47VP6",
+        "note": "Preflight rejected the call; nothing was signed or sent, so no fee was charged."
+      },
+      {
+        "hash": "ef256521a96a46b72b4243adc5c96789227c4684da3af12b4e40be1e2bb6e9a7",
+        "label": "refund (Bruno) — sent, not awaited",
+        "method": "refund",
+        "source": "GBQT735RUDBCCSBWJ3R3CJPQO67OULYS56WDJ6MMCHBP66AD2UBVFOB6",
+        "maxTime": 1796691730,
+        "savedAt": "2026-12-08T01:01:10.407Z",
+        "status": "SUCCESS",
+        "submitted": true,
+        "ledger": 6133605,
+        "feeChargedStroops": "10149",
+        "feeBreakdown": {
+          "declared": {
+            "max": "15098",
+            "resource": "14998",
+            "inclusion": "100"
+          },
+          "charged": {
+            "total": "10149",
+            "inclusion": "100",
+            "resource": {
+              "total": "10049",
+              "nonRefundable": "9082",
+              "refundable": "967",
+              "rent": "0"
+            }
+          },
+          "refunded": "4949"
+        },
+        "returnValue": "312620000",
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/ef256521a96a46b72b4243adc5c96789227c4684da3af12b4e40be1e2bb6e9a7",
+        "rpcEstimateStroops": "15098",
+        "reconciledFrom": "PENDING"
+      }
+    ]
+  },
+  "scenarioB": {
+    "title": "stalled gateway → lock expiry → settle refused → expire_lock → retry reuses the in-flight payment → settle",
+    "bill": {
+      "id": 1966916763,
+      "document": {
+        "label": "Rent boleto · Boleto de aluguel (synthetic, bank 341)",
+        "kind": "bank",
+        "brlCents": 95000,
+        "dueDate": "2026-12-20",
+        "line": "34191090080458720123988044210008116660000095000",
+        "source": "synthetic-sample (SIMULATED document)"
+      },
+      "onChainFinal": {
+        "attempts": 2,
+        "brl_cents": "95000",
+        "doc_hash": "8e252b55704edc2d7a32c577e015fc6b1fdd18af8910f7377d3f8689b2e41558",
+        "due_date": 20261220,
+        "funded": "4750000000",
+        "gateway_ref": "sim-7937229f-e9d5-42bb-ad9c-695055eea9c8",
+        "goal": "4750000000",
+        "lock_expires": 6133980,
+        "receipt_hash": "303c699edeaf766c48c69e3523300e5e60d929068e9bb836e42fa58dc9002289",
+        "status": "Settled",
+        "statusCode": 3
+      }
+    },
+    "firstOutcome": "gateway-pending",
+    "secondOutcome": "settled",
+    "gatewayPaymentsCreated": 1,
+    "gatewayPayments": [
+      {
+        "id": "sim-7937229f-e9d5-42bb-ad9c-695055eea9c8",
+        "kind": "bank",
+        "status": "paid",
+        "gatewayStatus": "success",
+        "preview": {
+          "type": "boleto-payment",
+          "beneficiaryName": "Beneficiário fictício (SIMULATED)",
+          "beneficiaryTaxId": "00.000.000/0001-91",
+          "amountCents": 95000,
+          "dueDate": "2026-12-20",
+          "status": "active",
+          "simulated": true
+        },
+        "simulated": true,
+        "updatedAt": "2026-12-08T01:02:31.276Z"
+      }
+    ],
+    "receipt": {
+      "file": "evidence/settlement/receipts/bill-1966916763.json",
+      "sha256": "303c699edeaf766c48c69e3523300e5e60d929068e9bb836e42fa58dc9002289",
+      "simulated": true
+    },
+    "balancesStroops": {
+      "before": {
+        "admin": "99739959233",
+        "agent": "106623271495",
+        "ana": "97447057886",
+        "bruno": "95547911043",
+        "contract": "0"
+      },
+      "after": {
+        "admin": "99738816455",
+        "agent": "111373033963",
+        "ana": "96021615336",
+        "bruno": "92222464893",
+        "contract": "0"
+      }
+    },
+    "transactions": [
+      {
+        "hash": "f17b9cac9b8809858c6dd69e3578c4a5d6ae5296c70ade081c1741ecca442c3e",
+        "label": "register_bill 1966916763 (ctg invoke)",
+        "method": "register_bill",
+        "source": "GA2GIIN7KQEICE53P6P22XCEXCVDQPJ44J3BZA2MUGIMF7SCUD4PQYJ4",
+        "status": "SUCCESS",
+        "submitted": true,
+        "ledger": 6133606,
+        "feeChargedStroops": "1142778",
+        "feeBreakdown": {
+          "declared": {
+            "max": "1318465",
+            "resource": "1318365",
+            "inclusion": "100"
+          },
+          "charged": {
+            "total": "1142778",
+            "inclusion": "100",
+            "resource": {
+              "total": "1142678",
+              "nonRefundable": "3690",
+              "refundable": "1138988",
+              "rent": "1138392"
+            }
+          },
+          "refunded": "175687"
+        },
+        "returnValue": null,
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/f17b9cac9b8809858c6dd69e3578c4a5d6ae5296c70ade081c1741ecca442c3e",
+        "rpcEstimateStroops": "1318465",
+        "via": "ctg invoke",
+        "docHash": "8e252b55704edc2d7a32c577e015fc6b1fdd18af8910f7377d3f8689b2e41558",
+        "goalStroops": "4750000000"
+      },
+      {
+        "hash": "11344a81869776317dbaa5a64fa9ae749256a60dbef5ae6c4c1463fb8f033bf3",
+        "label": "contribute 142.5000000 XLM (Ana)",
+        "method": "contribute",
+        "source": "GDMDG5QSABM35THOTZS66B5HDHJTUQUEDJNGALWTOA57TAOCZIN47VP6",
+        "maxTime": 1796691740,
+        "status": "SUCCESS",
+        "submitted": true,
+        "ledger": 6133607,
+        "feeChargedStroops": "442550",
+        "feeBreakdown": {
+          "declared": {
+            "max": "512288",
+            "resource": "512188",
+            "inclusion": "100"
+          },
+          "charged": {
+            "total": "442550",
+            "inclusion": "100",
+            "resource": {
+              "total": "442450",
+              "nonRefundable": "9553",
+              "refundable": "432897",
+              "rent": "431832"
+            }
+          },
+          "refunded": "69738"
+        },
+        "returnValue": "1425000000",
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/11344a81869776317dbaa5a64fa9ae749256a60dbef5ae6c4c1463fb8f033bf3",
+        "rpcEstimateStroops": "512288"
+      },
+      {
+        "hash": "e65ae1a84408faf8e150865df0ffbbefe63e081bbade1871ccd64602e232750a",
+        "label": "contribute 332.5000000 XLM (Bruno)",
+        "method": "contribute",
+        "source": "GBQT735RUDBCCSBWJ3R3CJPQO67OULYS56WDJ6MMCHBP66AD2UBVFOB6",
+        "maxTime": 1796691745,
+        "status": "SUCCESS",
+        "submitted": true,
+        "ledger": 6133608,
+        "feeChargedStroops": "442550",
+        "feeBreakdown": {
+          "declared": {
+            "max": "512288",
+            "resource": "512188",
+            "inclusion": "100"
+          },
+          "charged": {
+            "total": "442550",
+            "inclusion": "100",
+            "resource": {
+              "total": "442450",
+              "nonRefundable": "9553",
+              "refundable": "432897",
+              "rent": "431832"
+            }
+          },
+          "refunded": "69738"
+        },
+        "returnValue": "4750000000",
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/e65ae1a84408faf8e150865df0ffbbefe63e081bbade1871ccd64602e232750a",
+        "rpcEstimateStroops": "512288"
+      },
+      {
+        "hash": "0b73787a61e5da5c06d68f45410b0f603d1828ad50c701c31f8bd421925c88ac",
+        "label": "lock_payout bill 1966916763",
+        "method": "lock_payout",
+        "source": "GAF6XVDEU2CDHN4O63N6MLAL63QALE6PEO6PVEMGBV5X3I2OKNZYJFAE",
+        "maxTime": 1796691750,
+        "status": "SUCCESS",
+        "submitted": true,
+        "ledger": 6133609,
+        "feeChargedStroops": "3878",
+        "feeBreakdown": {
+          "declared": {
+            "max": "8743",
+            "resource": "8643",
+            "inclusion": "100"
+          },
+          "charged": {
+            "total": "3878",
+            "inclusion": "100",
+            "resource": {
+              "total": "3778",
+              "nonRefundable": "3367",
+              "refundable": "411",
+              "rent": "0"
+            }
+          },
+          "refunded": "4865"
+        },
+        "returnValue": 6133617,
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/0b73787a61e5da5c06d68f45410b0f603d1828ad50c701c31f8bd421925c88ac",
+        "rpcEstimateStroops": "8743"
+      },
+      {
+        "label": "settle after the lock window (agent)",
+        "method": "settle",
+        "status": "REJECTED_IN_SIMULATION",
+        "submitted": false,
+        "feeChargedStroops": "0",
+        "contractError": {
+          "code": 8,
+          "name": "LockExpired"
+        },
+        "source": "GAF6XVDEU2CDHN4O63N6MLAL63QALE6PEO6PVEMGBV5X3I2OKNZYJFAE",
+        "note": "Preflight rejected the call; nothing was signed or sent, so no fee was charged."
+      },
+      {
+        "hash": "0cec3b552b601b1ebd69030a458cc6938da373bed125ff988a6e065c3ecfac8f",
+        "label": "expire_lock (called by Bruno, a supporter)",
+        "method": "expire_lock",
+        "source": "GBQT735RUDBCCSBWJ3R3CJPQO67OULYS56WDJ6MMCHBP66AD2UBVFOB6",
+        "maxTime": 1796691800,
+        "status": "SUCCESS",
+        "submitted": true,
+        "ledger": 6133619,
+        "feeChargedStroops": "3600",
+        "feeBreakdown": {
+          "declared": {
+            "max": "8455",
+            "resource": "8355",
+            "inclusion": "100"
+          },
+          "charged": {
+            "total": "3600",
+            "inclusion": "100",
+            "resource": {
+              "total": "3500",
+              "nonRefundable": "3158",
+              "refundable": "342",
+              "rent": "0"
+            }
+          },
+          "refunded": "4855"
+        },
+        "returnValue": 1,
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/0cec3b552b601b1ebd69030a458cc6938da373bed125ff988a6e065c3ecfac8f",
+        "rpcEstimateStroops": "8455"
+      },
+      {
+        "hash": "3561be539ecbeaaf21e80eaac9bc61ff59cd4520ea5dec1832a05bb68b21a22d",
+        "label": "lock_payout bill 1966916763",
+        "method": "lock_payout",
+        "source": "GAF6XVDEU2CDHN4O63N6MLAL63QALE6PEO6PVEMGBV5X3I2OKNZYJFAE",
+        "maxTime": 1796691805,
+        "status": "SUCCESS",
+        "submitted": true,
+        "ledger": 6133620,
+        "feeChargedStroops": "3878",
+        "feeBreakdown": {
+          "declared": {
+            "max": "8743",
+            "resource": "8643",
+            "inclusion": "100"
+          },
+          "charged": {
+            "total": "3878",
+            "inclusion": "100",
+            "resource": {
+              "total": "3778",
+              "nonRefundable": "3367",
+              "refundable": "411",
+              "rent": "0"
+            }
+          },
+          "refunded": "4865"
+        },
+        "returnValue": 6133980,
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/3561be539ecbeaaf21e80eaac9bc61ff59cd4520ea5dec1832a05bb68b21a22d",
+        "rpcEstimateStroops": "8743"
+      },
+      {
+        "hash": "36830eb9b3347a4d8fa5a55b1a50cf69486800d0cede25424c023f83d51afc05",
+        "label": "settle bill 1966916763",
+        "method": "settle",
+        "source": "GAF6XVDEU2CDHN4O63N6MLAL63QALE6PEO6PVEMGBV5X3I2OKNZYJFAE",
+        "maxTime": 1796691811,
+        "status": "SUCCESS",
+        "submitted": true,
+        "ledger": 6133621,
+        "feeChargedStroops": "229776",
+        "feeBreakdown": {
+          "declared": {
+            "max": "267875",
+            "resource": "267775",
+            "inclusion": "100"
+          },
+          "charged": {
+            "total": "229776",
+            "inclusion": "100",
+            "resource": {
+              "total": "229676",
+              "nonRefundable": "7705",
+              "refundable": "221971",
+              "rent": "220799"
+            }
+          },
+          "refunded": "38099"
+        },
+        "returnValue": "4750000000",
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/36830eb9b3347a4d8fa5a55b1a50cf69486800d0cede25424c023f83d51afc05",
+        "rpcEstimateStroops": "267875"
+      }
+    ]
+  }
+}

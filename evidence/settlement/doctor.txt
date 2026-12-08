@@ -1,0 +1,38 @@
+ℹ Caatinga Doctor
+
+ℹ ✓ Node.js 24.22.1
+ℹ ✓ Stellar CLI 28.0.0
+ℹ ✓ @stellar/stellar-sdk 17.5.0 (1 warning)
+ℹ   ! STELLAR_SDK_UNTESTED_VERSION: @stellar/stellar-sdk 17.5.0 is newer than the last-tested 16.0.1; binding output may differ.
+ℹ ✓ rustc 1.91.1 (ed61e7d7e 2025-11-07)
+ℹ ✓ wasm32v1-none target installed
+ℹ ✓ Project dependencies installed
+ℹ ✓ caatinga.config.ts found
+ℹ ✓ caatinga.artifacts.json found
+ℹ ✓ network testnet found
+ℹ ✓ source identity settlement-admin found
+
+ℹ Network: testnet (flag)
+
+ℹ Deploy coverage (testnet):
+ℹ ✓ settlement — CCBD2S6YFGLHUX623EFYXPZJJXXEZTCVQBIMHVZFCLUSM5BHT3VVJL36
+
+ℹ Bindings (testnet):
+ℹ ✗ settlement — bindings unknown (frontend bindings are not configured)
+ℹ   Add a frontend section to caatinga.config.ts:
+
+ℹ     frontend: {
+ℹ       bindingsOutput: "./src/contracts/generated"
+ℹ     }
+
+ℹ   Bindings are written to that directory, one subdirectory per contract.
+
+ℹ Version matrix (minimum):
+ℹ   Stellar CLI: >= 23 (28 recommended)
+ℹ   @stellar/stellar-sdk: >= 13
+ℹ   soroban-sdk (from contract Cargo.toml):
+ℹ     settlement: 27.0.6
+
+ℹ Status: ready
+ℹ Production checklist: docs/production-readiness.md
+ℹ Known networks: testnet, mainnet

@@ -1,0 +1,111 @@
+{
+  "network": "testnet",
+  "createdAt": "2026-12-08T01:00:11.998Z",
+  "contractId": "CCBD2S6YFGLHUX623EFYXPZJJXXEZTCVQBIMHVZFCLUSM5BHT3VVJL36",
+  "contractUrl": "https://stellar.expert/explorer/testnet/contract/CCBD2S6YFGLHUX623EFYXPZJJXXEZTCVQBIMHVZFCLUSM5BHT3VVJL36",
+  "wasmHash": "a682707887a3091f6bba2def8d24e0660517f649ddc0b49d10ab0ea9871642a9",
+  "localWasmSha256": "a682707887a3091f6bba2def8d24e0660517f649ddc0b49d10ab0ea9871642a9",
+  "assetContractId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "assetContractUrl": "https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "actors": {
+    "admin": "GA2GIIN7KQEICE53P6P22XCEXCVDQPJ44J3BZA2MUGIMF7SCUD4PQYJ4",
+    "agent": "GAF6XVDEU2CDHN4O63N6MLAL63QALE6PEO6PVEMGBV5X3I2OKNZYJFAE",
+    "ana": "GDMDG5QSABM35THOTZS66B5HDHJTUQUEDJNGALWTOA57TAOCZIN47VP6",
+    "bruno": "GBQT735RUDBCCSBWJ3R3CJPQO67OULYS56WDJ6MMCHBP66AD2UBVFOB6"
+  },
+  "constructorReadBack": {
+    "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "agent": "GAF6XVDEU2CDHN4O63N6MLAL63QALE6PEO6PVEMGBV5X3I2OKNZYJFAE",
+    "admin": "GA2GIIN7KQEICE53P6P22XCEXCVDQPJ44J3BZA2MUGIMF7SCUD4PQYJ4"
+  },
+  "tools": {
+    "caatinga": "3.14.1",
+    "stellar": "stellar 28.0.0 (300aaf69ab100536678bdb641428b06f06b318ea)",
+    "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+    "gitCommit": "fc405783bb7327767e46c2c8a4bac63cd92c13f0"
+  },
+  "transactions": {
+    "upload": {
+      "note": "WASM already present on testnet; this run sent no upload. Earlier upload by the admin:",
+      "hash": "b7bfeb565fa8f75e6fdfb041fa8b395975751d979b8fae170f0a6fb44a6d0e0b",
+      "ledger": 6133432,
+      "feeChargedStroops": "19257813",
+      "createdAt": "2026-12-08T00:46:49Z",
+      "successful": true,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/b7bfeb565fa8f75e6fdfb041fa8b395975751d979b8fae170f0a6fb44a6d0e0b"
+    },
+    "deploy": {
+      "hash": "6fea9aa686c638636b369bcaa1bd487561db349d3b7ec5bc7505fc61c69238fa",
+      "ledger": 6133592,
+      "feeChargedStroops": "888620",
+      "createdAt": "2026-12-08T01:00:09Z",
+      "successful": true,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/6fea9aa686c638636b369bcaa1bd487561db349d3b7ec5bc7505fc61c69238fa"
+    }
+  },
+  "deployFee": {
+    "scope": "Contract instance creation after the WASM upload. The upload is listed separately.",
+    "ctgEstimate": {
+      "inclusion": "100",
+      "resource": "1026043",
+      "total": "1026143"
+    },
+    "actualFeeStroops": "888620",
+    "differenceStroops": "-137523"
+  },
+  "artifact": {
+    "contractId": "CCBD2S6YFGLHUX623EFYXPZJJXXEZTCVQBIMHVZFCLUSM5BHT3VVJL36",
+    "wasmHash": "a682707887a3091f6bba2def8d24e0660517f649ddc0b49d10ab0ea9871642a9",
+    "deployedAt": "2026-12-08T01:00:10.613Z",
+    "sourcePath": "./contracts/settlement",
+    "wasmPath": "./contracts/settlement/target/wasm32v1-none/release/settlement.wasm",
+    "dependencies": [],
+    "resolvedDeployArgs": {
+      "admin": "GA2GIIN7KQEICE53P6P22XCEXCVDQPJ44J3BZA2MUGIMF7SCUD4PQYJ4",
+      "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "agent": "GAF6XVDEU2CDHN4O63N6MLAL63QALE6PEO6PVEMGBV5X3I2OKNZYJFAE"
+    },
+    "history": [
+      {
+        "contractId": "CBO2RG6QCAECLAJSCR5W5TXDZCCY4TGLMTGU23B2HY74ATXL7KFH26UD",
+        "wasmHash": "a682707887a3091f6bba2def8d24e0660517f649ddc0b49d10ab0ea9871642a9",
+        "deployedAt": "2026-12-08T00:47:00.124Z",
+        "supersededAt": "2026-12-08T00:54:01.572Z",
+        "reason": "force-redeploy",
+        "upgradeType": "new-contract",
+        "metadata": {
+          "rustcVersion": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+          "caatingaVersion": "3.14.1",
+          "network": "testnet",
+          "timestamp": "2026-12-08T00:47:00.121Z",
+          "checksum": "a682707887a3091f6bba2def8d24e0660517f649ddc0b49d10ab0ea9871642a9"
+        }
+      },
+      {
+        "contractId": "CCFC3MOM4L4724IFWVBD7EPRMHMXAB6AWHN47ASPVJW3YCZ4ZQ5TJKME",
+        "wasmHash": "a682707887a3091f6bba2def8d24e0660517f649ddc0b49d10ab0ea9871642a9",
+        "deployedAt": "2026-12-08T00:54:01.572Z",
+        "supersededAt": "2026-12-08T01:00:10.613Z",
+        "reason": "force-redeploy",
+        "upgradeType": "new-contract",
+        "metadata": {
+          "gitCommit": "fc405783bb7327767e46c2c8a4bac63cd92c13f0",
+          "rustcVersion": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+          "caatingaVersion": "3.14.1",
+          "network": "testnet",
+          "timestamp": "2026-12-08T00:54:01.569Z",
+          "checksum": "a682707887a3091f6bba2def8d24e0660517f649ddc0b49d10ab0ea9871642a9"
+        }
+      }
+    ],
+    "upgradeStrategy": "redeploy",
+    "metadata": {
+      "gitCommit": "fc405783bb7327767e46c2c8a4bac63cd92c13f0",
+      "rustcVersion": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+      "caatingaVersion": "3.14.1",
+      "network": "testnet",
+      "timestamp": "2026-12-08T01:00:10.610Z",
+      "checksum": "a682707887a3091f6bba2def8d24e0660517f649ddc0b49d10ab0ea9871642a9"
+    }
+  }
+}

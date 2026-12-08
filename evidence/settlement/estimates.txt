@@ -1,0 +1,9 @@
+# 2026-12-08T01:00:11.998Z · ctg estimate deploy settlement --network testnet --source settlement-admin
+ℹ Network: testnet (flag)
+ℹ Deploy estimate: settlement
+ℹ WASM: contracts/settlement/target/wasm32v1-none/release/settlement.wasm
+ℹ Inclusion fee: 100 stroops
+ℹ Resource fee: 1026043 stroops
+ℹ Total (estimate): 1026143 stroops
+
+⚠ Advisory estimate only — actual fees may differ under network congestion or contract complexity.

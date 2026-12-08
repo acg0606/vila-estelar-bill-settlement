@@ -1,0 +1,6 @@
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: b7bfeb565fa8f75e6fdfb041fa8b395975751d979b8fae170f0a6fb44a6d0e0b
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/b7bfeb565fa8f75e6fdfb041fa8b395975751d979b8fae170f0a6fb44a6d0e0b
+a682707887a3091f6bba2def8d24e0660517f649ddc0b49d10ab0ea9871642a9

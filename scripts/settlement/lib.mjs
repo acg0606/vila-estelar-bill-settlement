@@ -55,7 +55,7 @@ export function setup() {
   const addresses = Object.fromEntries(Object.entries(ALIASES).map(([k, a]) => [k, ensureIdentity(a)]));
   const keys = Object.fromEntries(Object.entries(ALIASES).map(([k, a]) => [k, identity(a)]));
   const store = new AgentStore(process.env.AGENT_STATE_FILE || path.join(ROOT, '.local/agent-state.json'));
-  const chain = new SettlementChain({ contractId: contractId(), readSource: addresses.admin, onPending: (p) => store.addPending(p) });
+  const chain = new SettlementChain({ contractId: contractId(), readSource: addresses.admin, onPending: (p) => store.addPending(p), onResolved: (r) => store.resolvePending(r.hash, r) });
   return { addresses, keys, store, chain };
 }
 
@@ -84,7 +84,7 @@ export async function balances(chain, addresses, source) {
 export function writeEvidence(name, data) {
   mkdirSync(EVIDENCE, { recursive: true });
   const file = path.join(EVIDENCE, name);
-  writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
+  writeFileSync(file, typeof data === 'string' ? data : JSON.stringify(data, null, 2) + '\n');
   return file;
 }
 

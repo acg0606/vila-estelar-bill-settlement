@@ -62,8 +62,18 @@ export function toPlain(v) {
   return v;
 }
 
+/** Fee actually charged by the network, with its resource/rent breakdown and refund. */
+function chargedFees(r) {
+  try {
+    const f = toPlain(rpc.inspectChargedFees(r));
+    return { feeChargedStroops: f.charged.total, feeBreakdown: f };
+  } catch (e) {
+    return { feeChargedStroops: null, feeBreakdownError: e.message };
+  }
+}
+
 export class SettlementChain {
-  constructor({ contractId, readSource, rpcUrl = TESTNET.rpcUrl, passphrase = TESTNET.passphrase, onPending } = {}) {
+  constructor({ contractId, readSource, rpcUrl = TESTNET.rpcUrl, passphrase = TESTNET.passphrase, onPending, onResolved } = {}) {
     if (!contractId) throw Error('contractId is required');
     this.readSource = readSource; // any funded testnet account; simulation needs a real source
     this.contractId = contractId;
@@ -71,6 +81,7 @@ export class SettlementChain {
     this.server = new rpc.Server(rpcUrl);
     this.passphrase = passphrase;
     this.onPending = onPending || (() => {});
+    this.onResolved = onResolved || (() => {});
   }
 
   async #build(sourcePublicKey, method, args) {
@@ -141,12 +152,14 @@ export class SettlementChain {
     const rpcEstimateStroops = (BigInt(sim.minResourceFee) + BigInt(BASE_FEE)).toString();
     const prepared = rpc.assembleTransaction(tx, sim).build();
     prepared.sign(keypair);
-    const hash = prepared.hash().toString('hex');
+    const hash = Buffer.from(prepared.hash()).toString('hex');
     const pending = { hash, label, method, source: keypair.publicKey(), maxTime: Number(prepared.timeBounds?.maxTime || 0) };
     this.onPending(pending); // persisted BEFORE sending, so a crash can be reconciled by hash
     const sent = await this.server.sendTransaction(prepared);
     if (sent.status === 'ERROR' || sent.status === 'TRY_AGAIN_LATER') {
-      return { ...pending, status: 'FAILED', submitted: false, sendStatus: sent.status, rpcEstimateStroops, feeChargedStroops: '0' };
+      const rejected = { ...pending, status: 'FAILED', submitted: false, sendStatus: sent.status, rpcEstimateStroops, feeChargedStroops: '0' };
+      this.onResolved(rejected);
+      return rejected;
     }
     const confirmed = await this.confirm(pending, confirmAttempts);
     return { ...confirmed, rpcEstimateStroops };
@@ -162,15 +175,17 @@ export class SettlementChain {
           status: r.status,
           submitted: true,
           ledger: r.ledger,
-          feeChargedStroops: r.resultXdr.feeCharged().toString(),
+          ...chargedFees(r),
           returnValue: r.status === 'SUCCESS' ? decode(r.returnValue) : null,
           explorerUrl: txUrl(pending.hash),
         };
-        if (r.status === 'FAILED') result.contractError = contractError(JSON.stringify(r.resultXdr?.result?.()?.switch?.()?.name || ''));
+        this.onResolved(result);
         return result;
       }
       if (r.status === 'NOT_FOUND' && pending.maxTime && Number(r.latestLedgerCloseTime) > pending.maxTime + 10) {
-        return { ...pending, status: 'EXPIRED', submitted: true, feeChargedStroops: '0', explorerUrl: txUrl(pending.hash) };
+        const expired = { ...pending, status: 'EXPIRED', submitted: true, feeChargedStroops: '0', explorerUrl: txUrl(pending.hash) };
+        this.onResolved(expired);
+        return expired;
       }
       await pause(1500);
     }

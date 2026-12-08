@@ -1,0 +1,7 @@
+ℹ Network: testnet (flag)
+ℹ Deploy estimate: settlement
+ℹ WASM: contracts/settlement/target/wasm32v1-none/release/settlement.wasm
+ℹ Inclusion fee: 100 stroops
+ℹ Resource fee: 263036597 stroops
+ℹ Total (estimate): 263036697 stroops
+⚠ Advisory estimate only — actual fees may differ under network congestion or contract complexity.

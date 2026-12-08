@@ -1,0 +1,14 @@
+{
+  "simulated": true,
+  "notice": "SIMULATED RECEIPT — no real boleto was paid. Produced by the mock gateway for a Stellar Testnet demo.",
+  "gateway": "mock-gateway (SIMULATED)",
+  "paymentId": "sim-5ed999cd-0025-41d8-acbe-8ad6b903df58",
+  "kind": "collection",
+  "line": "838800000011874000482026612180007353192004601830",
+  "amountCents": 18740,
+  "paidAt": "2026-12-08T01:00:37.376Z",
+  "tags": [
+    "vila-ccbd2s6y-1966916161",
+    "vila-ccbd2s6y-1966916161-attempt-1"
+  ]
+}
