@@ -1,0 +1,30 @@
+{
+  "name": "vila-estelar-bill-settlement",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Escrowed bill settlement on Stellar Testnet: supporters fund a Brazilian bill in native XLM, a payout agent pays it on a payment rail and settles with a receipt hash.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "npm run test:contract && npm run test:agent",
+    "test:contract": "cargo test --locked --manifest-path contracts/settlement/Cargo.toml",
+    "test:agent": "node --test tests/*.test.mjs",
+    "build": "ctg build settlement",
+    "doctor": "ctg doctor --network testnet --source ${CAATINGA_SOURCE:-settlement-admin}",
+    "deploy": "node scripts/settlement/deploy.mjs",
+    "demo:payment": "node scripts/settlement/demo-payment.mjs",
+    "demo:failure": "node scripts/settlement/demo-failure.mjs",
+    "boleto": "node scripts/settlement/inspect-boleto.mjs"
+  },
+  "devDependencies": {
+    "@caatinga/cli": "3.14.1",
+    "@caatinga/core": "3.14.1"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0",
+    "starkbank": "2.44.0"
+  }
+}
