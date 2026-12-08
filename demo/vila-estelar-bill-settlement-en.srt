@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:11,876
+Vila Estelar lets a community fund a household's real bills. The vote and the funding already exist upstream. This step makes sure the money is only released when the bill is actually paid, and goes back to supporters when it isn't.
+
+2
+00:00:15,000 --> 00:00:25,589
+Bills come as Brazilian payment lines. We validate check digits, amount and due date, including the 2025 due-date factor reset, then commit a SHA-256 of the document on-chain.
+
+3
+00:00:35,000 --> 00:00:56,510
+The admin registers the bill with Caatinga. Ana and Bruno fund it in XLM through the native asset contract. One stroop too much is rejected before anything is sent. At the goal the bill is Funded. The payout agent locks it, pays on the rail — here a simulated gateway, clearly labeled — and settles with the receipt hash. The escrow moves to the agent that fronted the reais.
+
+4
+00:01:05,000 --> 00:01:11,171
+Every step is a real testnet transaction. The bill now shows Settled, the receipt hash and the gateway reference.
+
+5
+00:01:20,000 --> 00:01:37,337
+The same agent also drives a real payment rail. In the Asaas sandbox it issues a real boleto and creates the payment — but the sandbox does no real bank clearing, so the payment stays pending and never settles. The sandbox proves the rail up to payment creation; the settle itself is shown with the labeled simulation.
+
+6
+00:01:40,000 --> 00:01:55,250
+If the rail rejects the payment, the agent marks it failed and the bill goes to Refunding. Each supporter takes back exactly their share; a second refund is refused. Bruno's refund is sent while the script 'crashes'; on restart the agent reconciles it from the saved hash.
+
+7
+00:02:08,000 --> 00:02:18,937
+If the rail stalls, the lock expires: settling is refused, and any supporter can unlock the bill. When the rail recovers, the agent relocks and reuses the same payment, so the bill is never paid twice.
+
+8
+00:02:34,000 --> 00:02:59,093
+Contract, escrow, fees and agent logic are real on testnet. The Asaas rail is real up to payment creation in the sandbox, while the mock rail, the receipts, the bill documents and the two-reais-per-XLM rate are simulated. Settling a bill costs about zero point two three XLM. Deploy was estimated at one million twenty-six thousand one hundred forty-three stroops, and charged eight hundred eighty-eight thousand six hundred twenty.
