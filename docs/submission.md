@@ -12,10 +12,10 @@ https://github.com/acg0606/vila-estelar-bill-settlement
 
 ## Video demo
 
-*Public link — fill in after the video is published (planned host: GitHub Pages,
-`https://acg0606.github.io/lifeline-stellar/bill-settlement/demo/bill-settlement.mp4`):*
+https://acg0606.github.io/lifeline-stellar/bill-settlement/demo/bill-settlement.mp4
 
-> **TODO:** video link
+Published 8 Dec 2026 on lifeline-stellar gh-pages (commit bb92142): 3:00, 1280×720,
+9,169,396 bytes, English narration + subtitles. Verified live (HTTP 200, exact size).
 
 ## Live demo (Other link)
 
@@ -30,9 +30,11 @@ https://acg0606.github.io/lifeline-stellar/bill-settlement/demo/bill-settlement.
 The Asaas sandbox never clears a bill payment to PAID (documented: the final FAILED status
 after creation is expected there), so the Asaas run demonstrates the real rail up to payment
 creation and then the failure/refund path. The settle ("pagou → libera") part of the video
-still uses the clearly labelled simulated gateway. If submission happens with only the mock
-runs, replace the last sentence with: "The on-chain flow is real; the payment rail in the
-recorded runs is a clearly labeled simulated gateway, and bill documents are synthetic."*
+still uses the clearly labelled simulated gateway.*
+
+*Recorded: Asaas sandbox run 8 Dec 2026, evidence `evidence/settlement/asaas-payment-run.json`
+(bill 1967359121, payment 6f453fbe…, outcome gateway-pending); video published the same day
+(see Video demo above).*
 
 ## Attachments
 
